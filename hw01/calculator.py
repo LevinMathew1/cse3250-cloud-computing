@@ -14,24 +14,20 @@ Functions:
 """
 def add(x,y):
     """gets two values and adds them """
-    
     return x + y
 
 
 
 def subtract(x,y):
     """gets two values and subtracts them """
-   
     return x - y
 
 def multiply(x,y):
     """gets two val and multi them"""
-    
     return x * y
 
 def division(x,y):
     """gets two val and div them """
-    
     if y == 0:
         return "undefined"
     return x / y

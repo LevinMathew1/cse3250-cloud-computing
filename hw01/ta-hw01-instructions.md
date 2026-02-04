@@ -1,0 +1,1 @@
+Input first number then hit enter then second number hit enter and finally make a operation choice

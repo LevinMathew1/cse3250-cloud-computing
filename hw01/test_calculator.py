@@ -1,5 +1,7 @@
+"""All the test cases for intial operations for a calculator"""
+
 import unittest
-# Assuming your original code is in a file named math_ops.py
+
 from calculator import add, subtract, multiply, division
 
 class TestMathOperations(unittest.TestCase):
@@ -31,5 +33,4 @@ class TestMathOperations(unittest.TestCase):
         self.assertEqual(division(10, 0), "undefined")
 
 if __name__ == '__main__':
-    """just run function """
     unittest.main()

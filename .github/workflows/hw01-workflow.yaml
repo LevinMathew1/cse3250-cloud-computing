@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths:
-      - feature-hw01/**
+      - 'feature-hw01/**'
 
 jobs:
   build:

@@ -1,37 +1,30 @@
 """
 This module provides basic arithmetic functions.
 
-It includes functions for addition, subtraction, multiplication,
-and division of two numbers. The functions handle basic edge cases
-such as division by zero.
-
 Functions:
-    add(x, y): Returns the sum of x and y.
-    subtract(x, y): Returns the difference of x and y (x - y).
-    multiply(x, y): Returns the product of x and y.
-    division(x, y): Returns the quotient of x and y. Raises an error for division by zero.
-
+    add(num_x, num_y): Returns the sum of num_x and num_y.
+    subtract(num_x, num_y): Returns the difference of num_x and num_y.
+    multiply(num_x, num_y): Returns the product of num_x and num_y.
+    division(num_x, num_y): Returns the quotient of num_x and num_y.
 """
-def add(x,y):
+
+def add(num_x, num_y):
     """gets two values and adds them """
-    return x + y
+    return num_x + num_y
 
-
-
-def subtract(x,y):
+def subtract(num_x, num_y):
     """gets two values and subtracts them """
-    return x - y
+    return num_x - num_y
 
-def multiply(x,y):
+def multiply(num_x, num_y):
     """gets two val and multi them"""
-    return x * y
+    return num_x * num_y
 
-def division(x,y):
+def division(num_x, num_y):
     """gets two val and div them """
-    if y == 0:
+    if num_y == 0:
         return "undefined"
-    return x / y
-
+    return num_x / num_y
 
 if __name__ == "__main__":
     print("Please Enter Two Numbers and operator ")
@@ -40,13 +33,10 @@ if __name__ == "__main__":
     operator = input()
 
     if operator == "+":
-        print(add(num1,num2))
-
-    if operator == "-":
-
-        print(subtract(num1,num2))
-    if operator == "*":
-        print(multiply(num1,num2))
-
-    if operator == "/":
-        print(division(num1,num2))
+        print(add(num1, num2))
+    elif operator == "-":
+        print(subtract(num1, num2))
+    elif operator == "*":
+        print(multiply(num1, num2))
+    elif operator == "/":
+        print(division(num1, num2))

@@ -50,5 +50,3 @@ if __name__ == "__main__":
 
     if operator == "/":
         print(division(num1,num2))
-
-       

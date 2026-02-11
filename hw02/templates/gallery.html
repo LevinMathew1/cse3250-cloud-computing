@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gallery</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    </style>
+</head>
+<body>
+    <h1>Uploaded Images</h1>
+    <table>
+        <tr>
+            <th>File Name</th>
+            <th>Size</th>
+            <th>Modified Date</th>
+        </tr>
+        {% for file in files %}
+        <tr>
+            <td><a href="{{ url_for('uploaded_file', filename=file.name) }}">{{ file.name }}</a></td>
+            <td>{{ file.size }}</td>
+            <td>{{ file.modified }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br>
+    <a href="/">Upload more files</a>
+</body>
+</html>

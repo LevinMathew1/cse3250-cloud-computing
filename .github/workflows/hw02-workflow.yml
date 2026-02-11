@@ -33,6 +33,6 @@ jobs:
           # Usually set to "ec2-user"
           REMOTE_USER: "ec2-user"
           # Limit the deploy to ONLY these files. Make sure it matches the folder structure in your repo.
-          SOURCE: "hw02/*.html" 
+          SOURCE: "hw02/"
           # Local EC2 path to deploy the code. e.g. "~/server". Make sure it matches where you want to put the code on the EC2 instance.
           TARGET: "~/server"

@@ -1,0 +1,6 @@
+ls -la ~/hw02
+sudo mv -f ~/hw02/flask-server.service /etc/systemd/system/flask-server.service
+sudo systemctl daemon-reload
+sudo systemctl enable flask-server.service
+sudo systemctl restart flask-server.service  
+sudo systemctl status flask-server.service --no-pager

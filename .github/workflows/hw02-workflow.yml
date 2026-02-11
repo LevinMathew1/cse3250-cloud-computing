@@ -4,8 +4,8 @@ on:
       branches:
         # Change this to whatever your feature branch is called! Is it feature-hw02 ? feature-hw03 ? feature-hw04 ?
         # It is most likely NOT main!
-        - feature-hw02
-  
+        - feature-hw02 
+
   jobs:
     deploy:
       name: Deploy to EC2 on master branch push

@@ -1,5 +1,9 @@
+
 venv/
 __pycache__/
+
+uploads/*
+!uploads/.gitkeep
+
 *.pem
 *.ppk
-uploads/

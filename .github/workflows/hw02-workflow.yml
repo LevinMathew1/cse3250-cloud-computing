@@ -1,9 +1,6 @@
-# Trigger deployment only on push to main branch
 on:
   push:
     branches:
-      # Change this to whatever your feature branch is called! Is it feature-hw02 ? feature-hw03 ? feature-hw04 ?
-      # It is most likely NOT main!
       - feature-hw02
 
 jobs:
@@ -19,7 +16,7 @@ jobs:
       - name: Checkout the files
         uses: actions/checkout@v2
 
-      - name: Deploy to Server 1
+      - name: Deploy to Server
         # This step deploys the code to the EC2 instance. It is a reusable action that will do this for us!
         # UConn does not support node20, so we cannot used the latest version of easingthemes/ssh-deploy
         # Instead, we explicitly use v4.1.10
@@ -35,4 +32,20 @@ jobs:
           # Limit the deploy to ONLY these files. Make sure it matches the folder structure in your repo.
           SOURCE: "hw02/"
           # Local EC2 path to deploy the code. e.g. "~/server". Make sure it matches where you want to put the code on the EC2 instance.
-          TARGET: "~/server"
+          TARGET: "~/hw02"
+
+      - name: Install/Update systemd service
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.REMOTE_HOST }}
+          username: ec2-user
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            ls -la ~/hw02
+            sudo mv -f ~/hw02/flask-server.service /etc/systemd/system/flask-server.service
+            sudo systemctl daemon-reload
+            sudo systemctl enable flask-server.service
+            sudo systemctl restart flask-server.service
+            sudo systemctl status flask-server.service --no-pager
+
+

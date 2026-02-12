@@ -42,6 +42,8 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
             ls -la ~/hw02
+            sudo yum install -y python3 python3-pip
+            sudo pip3 install flask
             sudo mv -f ~/hw02/flask-server.service /etc/systemd/system/flask-server.service
             sudo systemctl daemon-reload
             sudo systemctl enable flask-server.service

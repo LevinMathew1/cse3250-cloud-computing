@@ -1,0 +1,29 @@
+on:
+    push:
+      branches:
+        - main
+      paths:
+        - frontend/**
+  env:
+    BUCKET_NAME: "prof-clark-fall2024-frontend"
+  
+  jobs:
+    deploy_to_s3:
+      name: Push React frontend to S3
+      runs-on: self-hosted
+      steps:
+        - name: Checkout the files
+          uses: actions/checkout@v2
+        - name: Build
+          run: npm run build
+            
+        - name: Configure AWS Credentials
+          uses: aws-actions/configure-aws-credentials@v3
+          with:
+            aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+            aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+            aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+            aws-region: us-east-1
+  
+        - name: Deploy static site to S3 bucket
+          run: aws s3 sync ./frontend/dist s3://BUCKET_NAME --delete

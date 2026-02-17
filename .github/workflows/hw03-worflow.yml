@@ -2,8 +2,7 @@ on:
     push:
       branches:
         - feature-hw03
-      paths:
-        - "hw03/**"
+      
 env:
     BUCKET_NAME: "hw03-lgm19004-website"
   

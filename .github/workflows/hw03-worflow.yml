@@ -3,17 +3,18 @@ on:
       branches:
         - main
       paths:
-        - hw03/**
-  env:
+        - "hw03/**"
+env:
     BUCKET_NAME: "hw03-lgm19004-website"
   
-  jobs:
+jobs:
     deploy_to_s3:
       name: Push React frontend to S3
       runs-on: self-hosted
       steps:
         - name: Checkout the files
           uses: actions/checkout@v2
+  
         - name: Build
           run: npm run build
             

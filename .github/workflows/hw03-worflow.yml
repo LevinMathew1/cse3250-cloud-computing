@@ -1,7 +1,7 @@
 on:
     push:
       branches:
-        - main
+        - feature-hw03
       paths:
         - "hw03/**"
 env:

@@ -21,7 +21,8 @@ def upload(local_folder_name, bucket_name):
             s3_key = os.path.relpath(file_path, local_folder_name)
             try:
                 # TODO: 1 - Use the upload file resouce API call
-
+                bucket.upload_file(file_path,s3_key)
+                
                 print(f"Uploaded {file_path} to {bucket_name}/{s3_key}")
             except Exception as e:
                 print(f"Error uploading {file_path}: {e}")

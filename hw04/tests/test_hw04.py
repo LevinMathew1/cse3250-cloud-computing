@@ -25,7 +25,7 @@ dynamodb  = boto3.resource('dynamodb', region_name=REGION)
 table     = dynamodb.Table(TABLE)
 
 
-# ── Helper ─────────────────────────────────────────────────────────────────────
+
 def wait_for_dynamo_item(file_name: str, timeout: int = 30, interval: int = 2):
     """Poll DynamoDB until the item appears or timeout is reached."""
     elapsed = 0

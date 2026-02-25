@@ -78,4 +78,4 @@ jobs:
             aws-region: ${{ env.AWS_REGION }}
   
         - name: Run Pytest
-          run: pytest -v ./HW04/tests
+          run: pytest -v ./hw04/tests

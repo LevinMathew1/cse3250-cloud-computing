@@ -1,0 +1,81 @@
+# This yaml only pushes the code to the existing lambdas. You must create
+# the lambda functions in the AWS Console first, before triggering the pipeline.
+
+on:
+    push:
+      branches:
+        - feature-hw04
+      paths:
+        - hw04/**  
+jobs:
+    deploy_write:
+      name: Deploy lambda code for S3 trigger (write to DynamoDB)
+      runs-on: self-hosted
+      steps:
+        - name: Checkout the files
+          uses: actions/checkout@v2
+  
+        - name: Configure AWS Credentials
+          uses: aws-actions/configure-aws-credentials@v3
+          with:
+            aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+            aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+            aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+            aws-region: us-east-1
+  
+        - name: Zip python code
+          run: zip -j hw04-write.zip ./hw04/write_dynamo.py
+  
+        - name: Deploy python code to lambda
+          run: aws lambda update-function-code --function-name=hw04-write-to-dynamo --zip-file=fileb://hw04-write.zip
+  
+    deploy_read:
+      name: Deploy lambda code for Function URL (read from DynamoDB)
+      runs-on: self-hosted
+      steps:
+        - name: Checkout the files
+          uses: actions/checkout@v2
+  
+        - name: Configure AWS Credentials
+          uses: aws-actions/configure-aws-credentials@v3
+          with:
+            aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+            aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+            aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+            aws-region: us-east-1
+  
+        - name: Zip python code
+          run: zip -j hw04-read.zip ./hw04/read_dynamo.py
+  
+        - name: Deploy python code to lambda
+          run: aws lambda update-function-code --function-name=hw04-read-from-dynamo --zip-file=fileb://hw04-read.zip
+  
+    tests:
+      name: Run pytests
+      needs: [deploy_write, deploy_read]
+      runs-on: self-hosted
+      env:
+        AWS_REGION: us-east-1
+        HW04_BUCKET: hw04-lgm19004
+        HW04_TABLE: hw04-lgm19004
+      steps:
+        - uses: actions/checkout@v4
+  
+        - name: Set up Python
+          uses: actions/setup-python@v5
+          with:
+            python-version: "3.11"
+  
+        - name: Install dependencies
+          run: pip install pytest boto3
+  
+        - name: Configure AWS Credentials
+          uses: aws-actions/configure-aws-credentials@v4
+          with:
+            aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+            aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+            aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+            aws-region: ${{ env.AWS_REGION }}
+  
+        - name: Run Pytest
+          run: pytest -v ./HW04/tests

@@ -54,7 +54,7 @@ def read_from_dynamo(event, context):
         items = response.get('Items', [])
         logger.info(f"Scan returned {len(items)} item(s)")
 
-    # Build the response in the exact required format
+
     formatted_items = []
     for item in items:
         formatted_items.append({

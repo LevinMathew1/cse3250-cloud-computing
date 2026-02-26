@@ -2,7 +2,7 @@ import json
 import boto3
 import logging
 from datetime import datetime, timezone
-import os
+import os 
 # Set up logger - this sends output to CloudWatch automatically
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)

@@ -10,6 +10,7 @@ logger.setLevel(logging.INFO)
 # Connect to DynamoDB
 dynamodb = boto3.resource('dynamodb')
 
+
 TABLE_NAME = os.environ.get('DYNAMO_TABLE_NAME')
 
 

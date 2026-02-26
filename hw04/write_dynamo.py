@@ -2,7 +2,7 @@ import json
 import boto3
 import logging
 from datetime import datetime, timezone
-
+import os
 # Set up logger - this sends output to CloudWatch automatically
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
@@ -10,7 +10,7 @@ logger.setLevel(logging.INFO)
 # Connect to DynamoDB
 dynamodb = boto3.resource('dynamodb')
 
-TABLE_NAME = 'hw04-lgm19004'
+TABLE_NAME = os.environ.get('DYNAMO_TABLE_NAME')
 
 
 def write_to_dynamo(event, context):

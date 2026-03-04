@@ -1,28 +1,20 @@
 import json
 import boto3
-import csv
-import io
 import logging
 
 logger = logging.getLogger()
 logger.setLevel("INFO")
 
-def list_buckets_csv_string(event, context):
+def hw05_list_buckets_proxy(event, context):
     s3 = boto3.client('s3')
     response = s3.list_buckets()
-
-    data = io.StringIO()
-    writer = csv.writer(data)
-    writer.writerow(['Bucket Name'])
-    for bucket in response['Buckets']:
-        writer.writerow([bucket['Name']])
-
-    new_data = data.getvalue()
-    data.close()
-    logger.info(new_data)
-
+    bucket_names = [bucket['Name'] for bucket in response.get('Buckets', [])]
+    logger.info(f"Listed buckets in account")
+    logger.info(f"Bucket count: {len(bucket_names)}")
     return {
         'statusCode': 200,
-        'body': new_data
-}
-    
+        'body': json.dumps({
+            'count': len(bucket_names),
+            'buckets': bucket_names
+        })
+    }

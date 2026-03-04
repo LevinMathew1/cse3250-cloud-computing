@@ -1,29 +1,21 @@
 import json
 import boto3
-import csv
-import io
 import logging
 
 logger = logging.getLogger()
 logger.setLevel("INFO")
 
-def list_objects_csv_string(event, context):
+def hw05_list_objects_proxy(event, context):
     s3 = boto3.client('s3')
     bucket = event["pathParameters"]["bucket-name"]
     response = s3.list_objects_v2(Bucket=bucket)
-
-    data = io.StringIO()
-    writer = csv.writer(data)
-    writer.writerow(['Object Key'])
-    for obj in response.get('Contents', []):
-        writer.writerow([obj['Key']])
-
-    new_data = data.getvalue()
-    data.close()
-    logger.info(new_data)
-
+    object_names = [obj['Key'] for obj in response.get('Contents', [])]
+    logger.info(f"Listed objects in bucket: {bucket}")
+    logger.info(f"Object count: {len(object_names)}")
     return {
         'statusCode': 200,
-        'body': new_data
-}
-    
+        'body': json.dumps({
+            'count': len(object_names),
+            'objects': object_names
+        })
+    }

@@ -1,0 +1,55 @@
+on:
+    push:
+      branches:
+        - feature-hw05
+jobs:
+    deploy_to_lambda:
+      name: Push function update to lambda
+      runs-on: self-hosted
+      steps:
+        - name: Checkout the files
+          uses: actions/checkout@v2
+  
+        - name: Configure AWS Credentials
+          uses: aws-actions/configure-aws-credentials@v3
+          with:
+            aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+            aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+            aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+            aws-region: us-east-1
+  
+        - name: zip python code
+          run: |
+            zip -j hw05-listbucketsproxy.zip ./hw05/list_buckets_proxy.py
+            zip -j hw05-listobjectsproxy.zip ./hw05/list_objects_proxy.py
+            zip -j hw05-putobjectproxy.zip ./hw05/put_object_proxy.py
+            zip -j hw05-delobjectproxy.zip ./hw05/del_object_proxy.py
+  
+            zip -j hw05-listbucketsnonproxy.zip ./hw05/list_buckets_nonproxy.py
+            zip -j hw05-listobjectsnonproxy.zip ./hw05/list_objects_nonproxy.py
+            zip -j hw05-putobjectnonproxy.zip ./hw05/put_object_nonproxy.py
+            zip -j hw05-delobjectnonproxy.zip ./hw05/del_object_nonproxy.py
+  
+        - name: Deploy code to list buckets PROXY
+          run: aws lambda update-function-code --function-name=hw05_list_buckets_proxy --zip-file=fileb://hw05-listbucketsproxy.zip
+  
+        - name: Deploy code to list objects PROXY
+          run: aws lambda update-function-code --function-name=hw05_list_objects_proxy --zip-file=fileb://hw05-listobjectsproxy.zip
+  
+        - name: Deploy code to put object PROXY
+          run: aws lambda update-function-code --function-name=hw05_put_object_proxy --zip-file=fileb://hw05-putobjectproxy.zip
+  
+        - name: Deploy code to delete object PROXY
+          run: aws lambda update-function-code --function-name=hw05_del_object_proxy --zip-file=fileb://hw05-delobjectproxy.zip
+  
+        - name: Deploy code to list buckets NON-PROXY
+          run: aws lambda update-function-code --function-name=hw05_list_buckets_nonproxy --zip-file=fileb://hw05-listbucketsnonproxy.zip
+  
+        - name: Deploy code to list objects NON-PROXY
+          run: aws lambda update-function-code --function-name=hw05_list_objects_nonproxy --zip-file=fileb://hw05-listobjectsnonproxy.zip
+  
+        - name: Deploy code to put object NON-PROXY
+          run: aws lambda update-function-code --function-name=hw05_put_object_nonproxy --zip-file=fileb://hw05-putobjectnonproxy.zip
+  
+        - name: Deploy code to delete object NON-PROXY
+          run: aws lambda update-function-code --function-name=hw05_del_object_nonproxy --zip-file=fileb://hw05-delobjectnonproxy.zip

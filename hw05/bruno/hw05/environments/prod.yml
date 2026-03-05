@@ -1,0 +1,4 @@
+name: prod
+variables:
+  - name: base_url
+    value: https://bjqwmfpli4.execute-api.us-east-1.amazonaws.com/prod

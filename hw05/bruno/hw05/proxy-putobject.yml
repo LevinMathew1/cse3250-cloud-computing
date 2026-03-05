@@ -1,0 +1,22 @@
+info:
+  name: proxy-putobject
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: "{{base_url}}/buckets/my-bucket-name/objects/my-object-name"
+  body:
+    type: json
+    data: |-
+      {
+          "name": "test",
+          "value": "hello world"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

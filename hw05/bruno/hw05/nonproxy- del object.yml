@@ -1,0 +1,15 @@
+info:
+  name: nonproxy- del object
+  type: http
+  seq: 8
+
+http:
+  method: DELETE
+  url: "{{base_url}}/nonproxy/hw04-lgm19004/testfile"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

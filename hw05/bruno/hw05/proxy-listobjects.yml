@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{base_url}}/buckets/hw04-lgm19004/objects"
+  url: "{{base_url}}/proxy/hw04-lgm19004"
   auth: inherit
 
 settings:

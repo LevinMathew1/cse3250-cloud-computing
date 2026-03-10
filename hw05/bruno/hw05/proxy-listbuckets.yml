@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{base_url}}/buckets"
+  url: "{{base_url}}/proxy/listbuckets"
   auth: inherit
 
 settings:

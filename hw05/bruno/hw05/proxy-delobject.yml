@@ -5,7 +5,7 @@ info:
 
 http:
   method: DELETE
-  url: "{{base_url}}/buckets/my-bucket-name/objects/my-object-name"
+  url: "{{base_url}}/proxy/hw04-lgm19004/testfile"
   auth: inherit
 
 settings:

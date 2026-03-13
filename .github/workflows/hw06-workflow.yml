@@ -27,7 +27,11 @@ jobs:
 
       - name: Download task definition
         run: |
-          aws ecs describe-task-definition --task-definition hw06-url-shortener --query taskDefinition > task-definition.json
+          aws ecs describe-task-definition --task-definition hw06-url-shortener \
+            --query 'taskDefinition' \
+            --output json | \
+            jq 'del(.taskDefinitionArn, .revision, .status, .requiresAttributes, .compatibilities, .registeredAt, .registeredBy)' \
+            > task-definition.json
 
       - name: Build, tag, and push image to Amazon ECR
         id: build-image

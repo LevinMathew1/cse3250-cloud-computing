@@ -73,7 +73,7 @@ def index():
 @app.route("/<short_id>")
 def redirect_to_long(short_id):
     try:
-        response = table.get_item(Key={"key": short_id})
+        response = table.get_item(Key={"short_id": short_id})
         item = response.get("Item")
         if item:
             long_url = item["long_url"]

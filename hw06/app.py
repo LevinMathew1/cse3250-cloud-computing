@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 
 app = Flask(__name__)
 
-TABLE_NAME = os.environ.get("DYNAMO_TABLE_NAME", "url-shortener")
+TABLE_NAME = os.environ.get("DYNAMO_TABLE_NAME", "hw06-urls")
 AWS_REGION = os.environ.get("AWS_REGION", "us-east-1")
 DYNAMO_ENDPOINT = os.environ.get("DYNAMO_ENDPOINT_URL")  # used for local DynamoDB
 
@@ -46,8 +46,8 @@ def get_all_urls():
 
 
 def put_url(short_id: str, long_url: str):
-    """Write a short_id -> long_url mapping to DynamoDB."""
-    table.put_item(Item={"short_id": short_id, "long_url": long_url})
+    """Write a key -> long_url mapping to DynamoDB."""
+    table.put_item(Item={"key": short_id, "long_url": long_url})
 
 
 @app.route("/", methods=["GET", "POST"])
@@ -72,7 +72,7 @@ def index():
 @app.route("/<short_id>")
 def redirect_to_long(short_id):
     try:
-        response = table.get_item(Key={"short_id": short_id})
+        response = table.get_item(Key={"key": short_id})
         item = response.get("Item")
         if item:
             long_url = item["long_url"]

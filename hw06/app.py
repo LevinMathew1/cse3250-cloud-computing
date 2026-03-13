@@ -7,6 +7,7 @@ from botocore.exceptions import ClientError
 from flask import Flask, redirect, render_template, request
 
 
+
 # Logging to stdout works in all environments:
 # - locally: prints to console
 # - Docker: visible via `docker logs`

@@ -1,0 +1,18 @@
+info:
+  name: test-stepfunc
+  type: http
+  seq: 9
+
+http:
+  method: POST
+  url: https://vjhziv5a6j.execute-api.us-east-1.amazonaws.com/prod
+  body:
+    type: json
+    data: '{"name" : "levin"}'
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

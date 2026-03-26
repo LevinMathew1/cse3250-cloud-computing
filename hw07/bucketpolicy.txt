@@ -1,0 +1,13 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Principal": {
+                "AWS": "arn:aws:iam::411984915796:role/LabRole"
+            },
+            "Action": "s3:PutObject",
+            "Resource": "arn:aws:s3:::hw07-thumbnail-lgm19004/*"
+        }
+    ]
+}

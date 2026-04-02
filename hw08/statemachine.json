@@ -1,0 +1,141 @@
+{
+  "Comment": "A description of my state machine, placeholder",
+  "StartAt": "ValidateType",
+  "States": {
+    "ValidateType": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Next": "Get Account",
+          "Condition": "{% ($states.input.type) = (\"dep\") %}"
+        },
+        {
+          "Condition": "{% $states.input.type = \"wtd\" %}",
+          "Next": "Get Account"
+        }
+      ],
+      "Default": "Invalid Response"
+    },
+    "Get Account": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::dynamodb:getItem",
+      "Arguments": {
+        "TableName": "hw8-account-list",
+        "Key": {
+          "account": {
+            "S": "{% $states.input.account %}"
+          }
+        }
+      },
+      "Next": "AccountExists",
+      "Output": "{% $merge([$states.input, $states.result]) %}"
+    },
+    "AccountExists": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Next": "Dep or wtd",
+          "Condition": "{% $states.input.Item != null %}"
+        }
+      ],
+      "Default": "Invalid Account Number"
+    },
+    "Dep or wtd": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Next": "Deposit",
+          "Condition": "{% $states.input.type = \"dep\" %}"
+        },
+        {
+          "Condition": "{% $states.input.type = \"wtd\" %}",
+          "Next": "Check Funds"
+        }
+      ]
+    },
+    "Check Funds": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Next": "Withdraw",
+          "Condition": "{% $number($states.input.Item.balance.N) >= $states.input.amount %}"
+        }
+      ],
+      "Default": "Insufficient Funds"
+    },
+    "Withdraw": {
+      "Type": "Pass",
+      "Next": "Process withdraw"
+    },
+    "Process withdraw": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::dynamodb:updateItem",
+      "Arguments": {
+        "TableName": "hw8-account-list",
+        "Key": {
+          "account": {
+            "S": "{% $states.input.account %}"
+          }
+        },
+        "UpdateExpression": "ADD balance :amt",
+        "ExpressionAttributeValues": {
+          ":amt": {
+            "N": "{% $string(-$states.input.amount) %}"
+          }
+        }
+      },
+      "Next": "Withdraw Success",
+      "Output": "{% $merge([$states.input, $states.result]) %}"
+    },
+    "Withdraw Success": {
+      "Type": "Pass",
+      "End": true,
+      "Output": "{% {\"message\": $string($states.input.amount) & \" withdrawn from account \" & $states.input.account} %}"
+    },
+    "Insufficient Funds": {
+      "Type": "Fail",
+      "Error": "BankingError",
+      "Cause": "Insufficient Funds"
+    },
+    "Deposit": {
+      "Type": "Pass",
+      "Next": "Process Deposit"
+    },
+    "Process Deposit": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::dynamodb:updateItem",
+      "Arguments": {
+        "TableName": "hw8-account-list",
+        "Key": {
+          "account": {
+            "S": "{% $states.input.account %}"
+          }
+        },
+        "UpdateExpression": "ADD balance :amt",
+        "ExpressionAttributeValues": {
+          ":amt": {
+            "N": "{% $string($states.input.amount) %}"
+          }
+        }
+      },
+      "Next": "Deposit Success",
+      "Output": "{% $merge([$states.input, $states.result]) %}"
+    },
+    "Deposit Success": {
+      "Type": "Pass",
+      "End": true,
+      "Output": "{% {\"message\": $string($states.input.amount) & \" deposited into account \" & $states.input.account} %}"
+    },
+    "Invalid Account Number": {
+      "Type": "Fail",
+      "Error": "BankingError",
+      "Cause": "Invalid Account Number"
+    },
+    "Invalid Response": {
+      "Type": "Fail",
+      "Error": "BankingError",
+      "Cause": "Invalid Transaction Type"
+    }
+  },
+  "QueryLanguage": "JSONata"
+}

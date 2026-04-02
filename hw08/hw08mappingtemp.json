@@ -1,0 +1,34 @@
+#set($body = $util.parseJson($input.body))
+#set($status = $body.status)
+#set($input2 = $util.parseJson($body.input))
+
+#if($status == "SUCCEEDED")
+#set($output = $util.parseJson($body.output))
+{
+  "message": "${output.message}"
+}
+
+#elseif($body.cause.contains("Invalid Account Number"))
+{
+  "message": "Invalid Account Number $input2.account",
+  "errorType": "BankingError"
+}
+
+#elseif($body.cause.contains("Insufficient Funds"))
+{
+  "message": "Insufficient Funds. Available balance is only $input2.dynamodb.Item.balance.N. Cannot withdraw $input2.amount",
+  "errorType": "BankingError"
+}
+
+#elseif($body.cause.contains("Invalid Transaction Type"))
+{
+  "message": "Invalid Transaction Type: $input2.type",
+  "errorType": "BankingError"
+}
+
+#else
+{
+  "message": "$body.cause",
+  "errorType": "$body.error"
+}
+#end

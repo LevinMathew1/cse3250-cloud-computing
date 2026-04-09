@@ -9,3 +9,4 @@ uploads/*
 *.ppk
 
 .DS_Store
+.aws-sam/

@@ -3,11 +3,9 @@ Transform: AWS::Serverless-2016-10-31
 Description: >
   sam-api
   Sample SAM Template for sam-api
-
 Globals:
   Function:
     Timeout: 3
-
 Resources:
   HelloWorldFunction:
     Type: AWS::Serverless::Function
@@ -24,7 +22,6 @@ Resources:
           Properties:
             Path: /hello
             Method: get
-
   HW9DynamoDBTable:
     Type: AWS::Serverless::SimpleTable
     Properties:
@@ -32,7 +29,6 @@ Resources:
       PrimaryKey:
         Name: name
         Type: String
-
   HW9LambdaFunction:
     Type: AWS::Serverless::Function
     Properties:
@@ -51,7 +47,27 @@ Resources:
           Properties:
             Path: /write
             Method: post
-
+  HW9WebsiteBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub hw9-website-${AWS::AccountId}
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: false
+        BlockPublicPolicy: false
+        IgnorePublicAcls: false
+        RestrictPublicBuckets: false
+      WebsiteConfiguration:
+        IndexDocument: index.html
+  HW9WebsiteBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref HW9WebsiteBucket
+      PolicyDocument:
+        Statement:
+          - Effect: Allow
+            Principal: "*"
+            Action: s3:GetObject
+            Resource: !Sub arn:aws:s3:::hw9-website-${AWS::AccountId}/*
 Outputs:
   HelloWorldApi:
     Description: "API Gateway endpoint URL for Prod stage for Hello World function"
@@ -62,3 +78,6 @@ Outputs:
   WriteToDynamApi:
     Description: "API Gateway endpoint URL for Prod stage for Write to Dynamo function"
     Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/Prod/write/"
+  WebsiteURL:
+    Description: "S3 Website URL"
+    Value: !GetAtt HW9WebsiteBucket.WebsiteURL

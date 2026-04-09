@@ -25,6 +25,33 @@ Resources:
             Path: /hello
             Method: get
 
+  HW9DynamoDBTable:
+    Type: AWS::Serverless::SimpleTable
+    Properties:
+      TableName: hw9-table
+      PrimaryKey:
+        Name: name
+        Type: String
+
+  HW9LambdaFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Role: !Sub arn:aws:iam::${AWS::AccountId}:role/LabRole
+      CodeUri: dynamo-writer/
+      Handler: app.lambda_handler
+      Runtime: python3.12
+      Architectures:
+        - x86_64
+      Environment:
+        Variables:
+          DYNAMO_TABLE_NAME: hw9-table
+      Events:
+        WriteToDynamo:
+          Type: Api
+          Properties:
+            Path: /write
+            Method: post
+
 Outputs:
   HelloWorldApi:
     Description: "API Gateway endpoint URL for Prod stage for Hello World function"
@@ -32,3 +59,6 @@ Outputs:
   HelloWorldFunction:
     Description: "Hello World Lambda Function ARN"
     Value: !GetAtt HelloWorldFunction.Arn
+  WriteToDynamApi:
+    Description: "API Gateway endpoint URL for Prod stage for Write to Dynamo function"
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/Prod/write/"

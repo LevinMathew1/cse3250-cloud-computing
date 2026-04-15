@@ -1,0 +1,34 @@
+on:
+  push:
+    branches:
+      - feature-hw10
+
+jobs:
+  deploy_to_lambda:
+    name: Push function update to lambda
+    runs-on: self-hosted
+    steps:
+      - name: Checkout the files
+        uses: actions/checkout@v2
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v3
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: us-east-1
+
+      - name: zip python code
+        run: |
+          zip -j hw10-create-user.zip ./hw10/lambdas/hw10-create-user/lambda_function.py
+          zip -j hw10-get-all-users.zip ./hw10/lambdas/hw10-get-all-users/lambda_function.py
+          zip -j hw10-create-auction.zip ./hw10/lambdas/hw10-create-auction/lambda_function.py
+          zip -j hw10-get-auctions.zip ./hw10/lambdas/hw10-get-auctions/lambda_function.py
+
+      - name: Deploy code to lambda
+        run: |
+          aws lambda update-function-code --function-name=hw10-create-user --zip-file=fileb://hw10-create-user.zip
+          aws lambda update-function-code --function-name=hw10-get-all-users --zip-file=fileb://hw10-get-all-users.zip
+          aws lambda update-function-code --function-name=hw10-create-auction --zip-file=fileb://hw10-create-auction.zip
+          aws lambda update-function-code --function-name=hw10-get-auctions --zip-file=fileb://hw10-get-auctions.zip

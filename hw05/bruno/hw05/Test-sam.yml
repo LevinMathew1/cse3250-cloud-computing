@@ -8,7 +8,8 @@ http:
   url: https://7wriyoozv4.execute-api.us-east-1.amazonaws.com/prod
   body:
     type: json
-    data: '{"account": "1234", "amount": 500, "type": "dep", "desc": "My paycheck"}'
+    data: |
+      {"account": "1234", "amount": 500, "type": "xyz", "desc": "test"}
   auth: inherit
 
 settings:

@@ -17,6 +17,8 @@ CORS_HEADERS = {
 class DecimalEncoder(json.JSONEncoder):
     def default(self, o):
         if isinstance(o, Decimal):
+            if o == int(o):
+                return int(o)
             return float(o)
         return super().default(o)
 
@@ -43,7 +45,7 @@ def lambda_handler(event, context):
                 'body': json.dumps({'error': 'Auction not found'})
             }
 
-        if auction.get('auctionStatus') != 'OPEN':
+        if auction.get('auctionStatus') != 'open':
             return {
                 'statusCode': 400,
                 'headers': CORS_HEADERS,
@@ -90,9 +92,9 @@ def lambda_handler(event, context):
                         'UpdateExpression': 'SET auctionStatus = :closed, winningUserId = :winner',
                         'ConditionExpression': 'auctionStatus = :open',
                         'ExpressionAttributeValues': {
-                            ':closed': {'S': 'CLOSED'},
+                            ':closed': {'S': 'closed'},
                             ':winner': {'S': winning_user_id},
-                            ':open': {'S': 'OPEN'}
+                            ':open': {'S': 'open'}
                         }
                     }
                 },
@@ -117,9 +119,7 @@ def lambda_handler(event, context):
             'headers': CORS_HEADERS,
             'body': json.dumps({
                 'message': 'Auction closed successfully',
-                'auctionId': auction_id,
-                'winningUserId': winning_user_id,
-                'winningBid': float(winning_bid_amt)
+                'winningUserId': winning_user_id
             })
         }
     except Exception as e:

@@ -17,6 +17,7 @@ def lambda_handler(event, context):
         body = json.loads(event.get('body') or '{}')
         name = body.get('name')
         acct_balance = body.get('acctBalance')
+        user_id = body.get('userId', str(uuid.uuid4()))
 
         if not name or acct_balance is None:
             return {
@@ -25,7 +26,6 @@ def lambda_handler(event, context):
                 'body': json.dumps({'error': 'name and acctBalance are required'})
             }
 
-        user_id = str(uuid.uuid4())
         item = {
             'userId': user_id,
             'name': name,
@@ -36,11 +36,7 @@ def lambda_handler(event, context):
         return {
             'statusCode': 200,
             'headers': CORS_HEADERS,
-            'body': json.dumps({
-                'userId': user_id,
-                'name': name,
-                'acctBalance': float(acct_balance),
-            })
+            'body': json.dumps({'message': 'User created successfully'})
         }
     except Exception as e:
         return {

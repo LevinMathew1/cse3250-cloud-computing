@@ -18,6 +18,8 @@ def lambda_handler(event, context):
         item_name = body.get('itemName')
         reserve = body.get('reserve')
         description = body.get('description', '')
+        auction_id = body.get('auctionId', str(uuid.uuid4()))
+        auction_status = body.get('auctionStatus', 'open')
 
         if not item_name or reserve is None:
             return {
@@ -26,28 +28,19 @@ def lambda_handler(event, context):
                 'body': json.dumps({'error': 'itemName and reserve are required'})
             }
 
-        auction_id = str(uuid.uuid4())
         item = {
             'auctionId': auction_id,
             'itemName': item_name,
             'reserve': Decimal(str(reserve)),
             'description': description,
-            'auctionStatus': 'OPEN',
-            'winningUserId': '',
+            'auctionStatus': auction_status,
         }
         table.put_item(Item=item)
 
         return {
             'statusCode': 200,
             'headers': CORS_HEADERS,
-            'body': json.dumps({
-                'auctionId': auction_id,
-                'itemName': item_name,
-                'reserve': float(reserve),
-                'description': description,
-                'auctionStatus': 'OPEN',
-                'winningUserId': '',
-            })
+            'body': json.dumps({'message': 'Auction created successfully'})
         }
     except Exception as e:
         return {

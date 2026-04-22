@@ -16,6 +16,7 @@ def lambda_handler(event, context):
 
                 print(f"Auction {auction_id} has is now closed. User {winning_user_id} wins {item_name} with a bid of N/A")
 
+
     return {
         'statusCode': 200,
         'body': json.dumps('Logged successfully')

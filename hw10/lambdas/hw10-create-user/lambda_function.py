@@ -36,7 +36,11 @@ def lambda_handler(event, context):
         return {
             'statusCode': 200,
             'headers': CORS_HEADERS,
-            'body': json.dumps({'message': 'User created successfully'})
+            'body': json.dumps({
+                'userId': user_id,
+                'name': name,
+                'acctBalance': float(acct_balance),
+            })
         }
     except Exception as e:
         return {

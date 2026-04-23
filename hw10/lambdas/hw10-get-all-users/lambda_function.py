@@ -14,8 +14,6 @@ CORS_HEADERS = {
 class DecimalEncoder(json.JSONEncoder):
     def default(self, o):
         if isinstance(o, Decimal):
-            if o == int(o):
-                return int(o)
             return float(o)
         return super().default(o)
 

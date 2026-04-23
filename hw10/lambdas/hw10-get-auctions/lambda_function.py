@@ -14,20 +14,8 @@ CORS_HEADERS = {
 class DecimalEncoder(json.JSONEncoder):
     def default(self, o):
         if isinstance(o, Decimal):
-            if o == int(o):
-                return int(o)
             return float(o)
         return super().default(o)
-
-def convert_auction(item):
-    return {
-        'auctionId': item.get('auctionId'),
-        'itemName': item.get('itemName'),
-        'reserve': item.get('reserve'),
-        'description': item.get('description'),
-        'auctionStatus': item.get('auctionStatus'),
-        'winningUserId': item.get('winningUserId') if item.get('winningUserId') else None,
-    }
 
 def lambda_handler(event, context):
     try:
@@ -46,15 +34,14 @@ def lambda_handler(event, context):
             return {
                 'statusCode': 200,
                 'headers': CORS_HEADERS,
-                'body': json.dumps(convert_auction(item), cls=DecimalEncoder)
+                'body': json.dumps(item, cls=DecimalEncoder)
             }
         else:
             resp = table.scan()
-            items = [convert_auction(i) for i in resp.get('Items', [])]
             return {
                 'statusCode': 200,
                 'headers': CORS_HEADERS,
-                'body': json.dumps(items, cls=DecimalEncoder)
+                'body': json.dumps(resp.get('Items', []), cls=DecimalEncoder)
             }
     except Exception as e:
         return {

@@ -32,14 +32,22 @@ def lambda_handler(event, context):
             'itemName': item_name,
             'reserve': Decimal(str(reserve)),
             'description': description,
-            'auctionStatus': 'open',
+            'auctionStatus': 'OPEN',
+            'winningUserId': '',
         }
         table.put_item(Item=item)
 
         return {
             'statusCode': 200,
             'headers': CORS_HEADERS,
-            'body': json.dumps({'message': 'Auction created successfully'})
+            'body': json.dumps({
+                'auctionId': auction_id,
+                'itemName': item_name,
+                'reserve': float(reserve),
+                'description': description,
+                'auctionStatus': 'OPEN',
+                'winningUserId': '',
+            })
         }
     except Exception as e:
         return {

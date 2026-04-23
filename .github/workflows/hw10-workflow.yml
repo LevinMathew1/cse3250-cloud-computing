@@ -25,6 +25,9 @@ jobs:
           zip -j hw10-get-all-users.zip ./hw10/lambdas/hw10-get-all-users/lambda_function.py
           zip -j hw10-create-auction.zip ./hw10/lambdas/hw10-create-auction/lambda_function.py
           zip -j hw10-get-auctions.zip ./hw10/lambdas/hw10-get-auctions/lambda_function.py
+          zip -j hw10-get-bids.zip ./hw10/lambdas/hw10-get-bids/lambda_function.py
+          zip -j hw10-close-auction.zip ./hw10/lambdas/hw10-close-auction/lambda_function.py
+          zip -j hw10-simple-logger.zip ./hw10/lambdas/hw10-simple-logger/lambda_function.py
 
       - name: Deploy code to lambda
         run: |
@@ -32,3 +35,6 @@ jobs:
           aws lambda update-function-code --function-name=hw10-get-all-users --zip-file=fileb://hw10-get-all-users.zip
           aws lambda update-function-code --function-name=hw10-create-auction --zip-file=fileb://hw10-create-auction.zip
           aws lambda update-function-code --function-name=hw10-get-auctions --zip-file=fileb://hw10-get-auctions.zip
+          aws lambda update-function-code --function-name=hw10-get-bids --zip-file=fileb://hw10-get-bids.zip
+          aws lambda update-function-code --function-name=hw10-close-auction --zip-file=fileb://hw10-close-auction.zip
+          aws lambda update-function-code --function-name=hw10-simple-logger --zip-file=fileb://hw10-simple-logger.zip

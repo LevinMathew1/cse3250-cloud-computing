@@ -20,7 +20,7 @@ class DecimalEncoder(json.JSONEncoder):
         return super().default(o)
 
 def convert_auction(item):
-    result = {
+    return {
         'auctionId': item.get('auctionId'),
         'itemName': item.get('itemName'),
         'reserve': item.get('reserve'),
@@ -28,7 +28,6 @@ def convert_auction(item):
         'auctionStatus': item.get('auctionStatus'),
         'winningUserId': item.get('winningUserId') if item.get('winningUserId') else None,
     }
-    return result
 
 def lambda_handler(event, context):
     try:

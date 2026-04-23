@@ -14,14 +14,6 @@ CORS_HEADERS = {
     'Access-Control-Allow-Methods': 'OPTIONS,PUT,GET',
 }
 
-class DecimalEncoder(json.JSONEncoder):
-    def default(self, o):
-        if isinstance(o, Decimal):
-            if o == int(o):
-                return int(o)
-            return float(o)
-        return super().default(o)
-
 def lambda_handler(event, context):
     try:
         body = json.loads(event.get('body') or '{}')

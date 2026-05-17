@@ -1,0 +1,19 @@
+info:
+  name: Test-sam
+  type: http
+  seq: 10
+
+http:
+  method: POST
+  url: https://7wriyoozv4.execute-api.us-east-1.amazonaws.com/prod
+  body:
+    type: json
+    data: |
+      {"account": "1234", "amount": 500, "type": "xyz", "desc": "test"}
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

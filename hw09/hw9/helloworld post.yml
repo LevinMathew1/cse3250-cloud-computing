@@ -1,0 +1,23 @@
+info:
+  name: helloworld post
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: https://mjlwzesuzg.execute-api.us-east-1.amazonaws.com/Prod/write/
+  body:
+    type: json
+    data: |
+      {
+        "name": "Alice",
+        "age": 28,
+        "profession": "Data Scientist"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

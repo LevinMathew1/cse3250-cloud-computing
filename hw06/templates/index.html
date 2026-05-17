@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>URL Shortener</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; }
+        input[type="text"] { width: 60%; padding: 8px; font-size: 1rem; }
+        button { padding: 8px 16px; font-size: 1rem; cursor: pointer; }
+        .message { margin-top: 12px; color: green; }
+        table { width: 100%; border-collapse: collapse; margin-top: 24px; }
+        th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; word-break: break-all; }
+        th { background: #f0f0f0; }
+    </style>
+</head>
+<body>
+    <h1>URL Shortener</h1>
+    <form method="POST">
+        <input type="text" name="long_url" placeholder="Enter a URL (e.g. http://www.uconn.edu)" required>
+        <button type="submit">Generate</button>
+    </form>
+
+    {% if message %}
+    <div class="message">
+        {{ message }} — <a href="{{ short_url }}" target="_blank">{{ short_url }}</a>
+    </div>
+    {% endif %}
+
+    <h2>Stored URLs</h2>
+    {% if items %}
+    <table>
+        <thead>
+            <tr><th>Key</th><th>Long URL</th></tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item['key'] }}</td>
+                <td><a href="{{ item['long_url'] }}" target="_blank">{{ item['long_url'] }}</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No URLs stored yet.</p>
+    {% endif %}
+</body>
+</html>
